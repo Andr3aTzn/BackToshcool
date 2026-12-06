@@ -1,0 +1,29 @@
+Images de BackToSchool, fabriquees par un script de preparation (non livre) ; un dessin se change dans la planche PNG, sans changer la taille des cases.
+Un point de dessin = 2 x 2 pixels, comme la police du jeu.
+
+tuiles.png : cases de 16 x 16 pixels (une tuile du jeu), 10 colonnes x 5 lignes
+  lignes 0 a 3 : une variante par ligne.
+     colonnes 0 a 7 : les sols, colonne = valeur de TypeSol (carte.h) : 0 vide, 1 trottoir, 2 herbe, 3 route,
+                      4 passage pieton d'une chaussee est-ouest, 5 eau, 6 quai, 7 interieur ;
+     colonne 8      : passage pieton d'une chaussee nord-sud ;
+     colonne 9      : toit de batiment.
+  ligne 4 : colonnes 0 a 3 : bord de toit, a poser sur un batiment du cote ou il n'a pas de voisin
+            (0 nord, 1 sud, 2 ouest, 3 est) ; colonne 4 : tapis dore de l'entree de l'ECE.
+
+decors.png : cases de 48 x 48 pixels, 10 colonnes x 2 lignes ; chaque dessin est en bas, au centre de sa case
+  (le bas de la case se pose sur le bas de la tuile, le centre sur son centre : le dessin deborde).
+  ligne 0 : colonne = valeur de TypeDecor : 2 arbre, 3 obstacle, 4 poubelle, 5 banc, 6 buisson,
+            7 station Velo'v, 8 porte, 9 enseigne de l'ECE (0 et 1 : cases vides, le batiment est un toit).
+  ligne 1 : poubelle, banc et buisson deja fouilles (colonnes 4, 5, 6), en gris.
+
+personnages.png : cases de 32 x 32 pixels, 8 colonnes x 4 lignes
+  ligne 0 : le joueur a pied ; colonne = 2 x Direction + pose (Direction : 0 bas, 1 haut, 2 gauche, 3 droite ;
+            pose 0 debout, pose 1 en marche).
+  ligne 1 : le joueur a velo, memes colonnes.
+  lignes 2 et 3 : les PNJ, de face. Colonne = valeur de TypePnj (0 passant, 1 commercant, 2 informateur,
+            3 donneur de mission, 4 duelliste, 5 rival) ; deux variantes de couleurs, une par ligne.
+
+objets.png : cases de 32 x 32 pixels, 10 colonnes x 1 ligne ; colonne = valeur de TypeObjet (0 rien, 1 piece,
+  2 ticket, 3 indice, 4 carte etudiante, 5 plan, 6 boisson, 7 colis, 8 objet perdu, 9 babiole).
+
+duel.png : cases de 48 x 48 pixels, 3 colonnes ; colonne = valeur de Coup (0 pierre, 1 feuille, 2 ciseaux).

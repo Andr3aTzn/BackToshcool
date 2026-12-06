@@ -1,0 +1,5 @@
+# Section L01C03 : Avenue Maréchal de Saxe. Donnees (c) les contributeurs d'OpenStreetMap (ODbL).
+# >>> bloc ecrit par le script de preparation du contenu (non livre)
+# avenue de Saxe, en face de la station
+fouille 13 51 pieces 1
+# <<< fin du bloc du script de preparation

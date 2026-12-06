@@ -1,0 +1,126 @@
+# PNJ du VRAI quartier de l'ECE Lyon (6 rue Bonnefoi, Lyon 3e).
+# Ecrit par un script de preparation (non livre) ; se modifie aussi a la main : GUIDE-DU-CODE.md, partie 4.4.
+# Noms inventes ; les lieux sont reels (plan (c) les contributeurs d'OpenStreetMap, ODbL).
+# Format : voir src/pnj.h (pnjLireTexte).
+
+# rue Chaponnay, a deux pas du depart
+pnj lucette
+  nom Lucette
+  type passant
+  position L00C03 62 13
+  phrase Vélos : à l'ouest rue Chaponnay, puis au sud avenue Maréchal de Saxe.
+  phrase La station est un peu plus bas, à l'ouest de l'avenue.
+  phrase Traverse aux passages piétons, et évite Maxime rue Bonnefoi.
+fin
+
+# rue Chaponnay, a mi-chemin entre le depart et l'avenue Marechal-de-Saxe
+pnj dede
+  nom Dédé
+  type informateur
+  position L00C03 40 9
+  phrase Je vois tout passer, dans cette rue. Une carte d'étudiant ? Ah...
+  phrase Pour 3 pièces, je te dis de quel côté elle est partie.
+  indice Quelqu'un l'a ramassée hier, au sud, côté avenue Maréchal de Saxe.
+  indice_condition payer 3
+fin
+
+# avenue Marechal-de-Saxe, trottoir est, devant une boulangerie, au coin de la rue Chaponnay
+pnj titouan
+  nom Titouan
+  type informateur
+  position L00C03 24 42
+  phrase Ta carte ? Je sais exactement qui l'a.
+  phrase Bats-moi au pierre-feuille-ciseaux et je te dis tout.
+  indice C'est Odile, la boulangère du bas de l'avenue Maréchal de Saxe.
+  indice_condition duel
+  duel aleatoire
+  enjeu temps
+fin
+
+# avenue Marechal-de-Saxe, a cote de la station Saxe / Moncey
+pnj bernard
+  nom Bernard
+  type mission
+  position L01C02 78 38
+  phrase J'ai perdu mes clés sur la pelouse, place Djebraïl Bahadourian.
+  phrase Rapporte-les-moi et je te donne 7 pièces, parole de Lyonnais.
+  mission retrouver OBJET_PERDU 7
+  mission_texte Rendre ses clés à Bernard : pelouse de la place Djebraïl Bahadourian.
+fin
+
+# place Djebrail-Bahadourian, sur la pelouse
+pnj sabrina
+  nom Sabrina
+  type duelliste
+  position L02C02 45 12
+  phrase Je révise mes partiels sur la pelouse. Tu me changes les idées ?
+  phrase Un pierre-feuille-ciseaux à 3 pièces ? Je joue au pif, promis.
+  duel aleatoire
+  enjeu argent 3
+  bourse 3
+fin
+
+# epicerie de l'angle rue Chaponnay / avenue Marechal-de-Saxe (interieur)
+pnj helene
+  nom Hélène
+  type commercant
+  position epicerie 10 4
+  phrase Bonjour ! Ici, tout est à prix fixe.
+  phrase Et si tu as des babioles, je te les reprends 2 pièces.
+  vend INDICE 4 1
+  vend PLAN 6 1
+  vend BOISSON 3 3
+fin
+
+# avenue Marechal-de-Saxe, devant un restaurant, au sud de la station
+pnj marcel
+  nom Marcel
+  type mission
+  position L02C02 71 44
+  phrase Mon gone, rends-moi un service : ce colis pour Jojo, au café.
+  phrase C'est avenue Maréchal de Saxe, en descendant. Il te donnera 6 pièces.
+  mission livrer COLIS 6 jojo
+  mission_texte Livrer le colis de Marcel à Jojo, café de l'avenue Maréchal de Saxe.
+fin
+
+# avenue Marechal-de-Saxe, devant un cafe (destinataire du colis)
+pnj jojo
+  nom Jojo
+  type passant
+  position L03C03 2 50
+  phrase Salut ! Ici, on sert le meilleur café de l'avenue Maréchal de Saxe.
+  phrase Le sud de l'avenue ? À vélo, descends-la tout droit.
+fin
+
+# place Djebrail-Bahadourian, cote sud-ouest
+pnj paulette
+  nom Paulette
+  type duelliste
+  position L03C01 70 48
+  phrase Comme les pavés de la place, moi je reste toujours de pierre.
+  phrase Une partie à 4 pièces, mon grand ?
+  duel biaise pierre
+  enjeu argent 4
+  bourse 4
+fin
+
+# rue Bonnefoi, le trottoir de l'ECE, au nord de l'ecole
+pnj maxime
+  nom Maxime
+  type rival
+  position L06C01 53 5
+  phrase Hé ! Personne ne passe rue Bonnefoi sans jouer contre moi.
+  phrase Si tu perds, tu me laisses 15 secondes de ta matinée !
+  duel reactif
+  enjeu temps
+fin
+
+# avenue Marechal-de-Saxe, trottoir est, en bas, vers le metro Saxe-Gambetta (DETIENT LA CARTE)
+pnj odile
+  nom Odile
+  type passant
+  position L06C03 31 45
+  phrase C'est toi, l'étudiant de l'ECE ? Tu as oublié ta carte chez moi !
+  phrase Avec tes croissants d'hier pas payés : 6 pièces et on est quittes.
+  carte payer 6
+fin

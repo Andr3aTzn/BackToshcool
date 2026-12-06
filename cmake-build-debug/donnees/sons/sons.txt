@@ -1,0 +1,20 @@
+Sons de BackToSchool, fabriques par un script de preparation (non livre) (WAV mono, 16 bits, 22 050 Hz).
+
+musique.wav       la musique de fond : une boucle de 16 mesures (elle se rejoue sans coupure)
+curseur.wav       deplacement dans un menu, une liste ou l'inventaire
+valider.wav       choix valide
+annuler.wav       retour, fermeture
+piece.wav         des pieces gagnees ou trouvees
+objet.wav         un objet recu ou ramasse
+achat.wav         un achat chez le commercant, la location du velo
+refus.wav         action impossible : pas assez d'argent, acces refuse a l'ECE
+fouille.wav       une fouille commence
+velo.wav          la sonnette : on monte a velo ou on le repose
+porte.wav         une porte franchie
+dialogue.wav      une phrase de PNJ s'affiche
+duel_debut.wav    un duel commence
+duel_gagne.wav    manche ou duel gagne
+duel_perdu.wav    manche ou duel perdu
+duel_egalite.wav  egalite
+victoire.wav      la partie est gagnee
+defaite.wav       le temps est ecoule

@@ -1,0 +1,13 @@
+# Section L00C03 : Rue Chaponnay. Donnees (c) les contributeurs d'OpenStreetMap (ODbL).
+# >>> bloc ecrit par le script de preparation du contenu (non livre)
+# rue Chaponnay, la plus proche du depart
+fouille 19 6 pieces 2
+# rue Chaponnay, au bord de l'avenue
+fouille 11 6 pieces 1
+# rue Chaponnay, trottoir sud
+fouille 28 24 pieces 1
+# rue Chaponnay, banc du coin de l'avenue
+fouille 21 7 pieces 2
+# avenue de Saxe, trottoir est
+fouille 16 45 pieces 1
+# <<< fin du bloc du script de preparation

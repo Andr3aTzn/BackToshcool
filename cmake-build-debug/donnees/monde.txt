@@ -1,0 +1,75 @@
+# BackToSchool : VRAI plan du quartier de l'ECE Lyon (6 rue Bonnefoi, 69003 Lyon), le quart qui va de
+# l'avenue Marechal-de-Saxe a la rue Bonnefoi.
+# Converti d'OpenStreetMap par un script de preparation (non livre) ; format : GUIDE-DU-CODE.md, partie 4.2.
+# Donnees : (c) les contributeurs d'OpenStreetMap, licence ODbL (https://www.openstreetmap.org/copyright).
+# 1 tuile = 0.8 m ; plan tourne de -6.71 degres (grille des rues alignee sur les tuiles), nord en haut.
+# 320 x 480 tuiles, 4 x 8 sections de 80 x 60 tuiles, nommees L<ligne>C<colonne>.
+section L00C00 colonne=0 ligne=0 sud=L01C00 est=L00C01
+section L00C01 colonne=1 ligne=0 sud=L01C01 est=L00C02 ouest=L00C00
+section L00C02 colonne=2 ligne=0 sud=L01C02 est=L00C03 ouest=L00C01
+section L00C03 colonne=3 ligne=0 sud=L01C03 ouest=L00C02
+section L01C00 colonne=0 ligne=1 nord=L00C00 sud=L02C00 est=L01C01
+section L01C01 colonne=1 ligne=1 nord=L00C01 sud=L02C01 est=L01C02 ouest=L01C00
+section L01C02 colonne=2 ligne=1 nord=L00C02 sud=L02C02 est=L01C03 ouest=L01C01
+section L01C03 colonne=3 ligne=1 nord=L00C03 sud=L02C03 ouest=L01C02
+section L02C00 colonne=0 ligne=2 nord=L01C00 sud=L03C00 est=L02C01
+section L02C01 colonne=1 ligne=2 nord=L01C01 sud=L03C01 est=L02C02 ouest=L02C00
+section L02C02 colonne=2 ligne=2 nord=L01C02 sud=L03C02 est=L02C03 ouest=L02C01
+section L02C03 colonne=3 ligne=2 nord=L01C03 sud=L03C03 ouest=L02C02
+section L03C00 colonne=0 ligne=3 nord=L02C00 sud=L04C00 est=L03C01
+section L03C01 colonne=1 ligne=3 nord=L02C01 sud=L04C01 est=L03C02 ouest=L03C00
+section L03C02 colonne=2 ligne=3 nord=L02C02 sud=L04C02 est=L03C03 ouest=L03C01
+section L03C03 colonne=3 ligne=3 nord=L02C03 sud=L04C03 ouest=L03C02
+section L04C00 colonne=0 ligne=4 nord=L03C00 sud=L05C00 est=L04C01
+section L04C01 colonne=1 ligne=4 nord=L03C01 sud=L05C01 est=L04C02 ouest=L04C00
+section L04C02 colonne=2 ligne=4 nord=L03C02 sud=L05C02 est=L04C03 ouest=L04C01
+section L04C03 colonne=3 ligne=4 nord=L03C03 sud=L05C03 ouest=L04C02
+section L05C00 colonne=0 ligne=5 nord=L04C00 sud=L06C00 est=L05C01
+section L05C01 colonne=1 ligne=5 nord=L04C01 sud=L06C01 est=L05C02 ouest=L05C00
+section L05C02 colonne=2 ligne=5 nord=L04C02 sud=L06C02 est=L05C03 ouest=L05C01
+section L05C03 colonne=3 ligne=5 nord=L04C03 sud=L06C03 ouest=L05C02
+section L06C00 colonne=0 ligne=6 nord=L05C00 sud=L07C00 est=L06C01
+section L06C01 colonne=1 ligne=6 nord=L05C01 sud=L07C01 est=L06C02 ouest=L06C00
+section L06C02 colonne=2 ligne=6 nord=L05C02 sud=L07C02 est=L06C03 ouest=L06C01
+section L06C03 colonne=3 ligne=6 nord=L05C03 sud=L07C03 ouest=L06C02
+section L07C00 colonne=0 ligne=7 nord=L06C00 est=L07C01
+section L07C01 colonne=1 ligne=7 nord=L06C01 est=L07C02 ouest=L07C00
+section L07C02 colonne=2 ligne=7 nord=L06C02 est=L07C03 ouest=L07C01
+section L07C03 colonne=3 ligne=7 nord=L06C03 ouest=L07C02
+titre L00C00 Rue Chaponnay
+titre L00C01 Rue Pierre Corneille
+titre L00C02 Rue Chaponnay
+titre L00C03 Rue Chaponnay
+titre L01C00 Rue Pierre Bourdan
+titre L01C01 Rue Pierre Corneille
+titre L01C02 Rue Pierre Corneille
+titre L01C03 Avenue Maréchal de Saxe
+titre L02C00 Rue Villeroy
+titre L02C01 Place Djebraïl Bahadourian
+titre L02C02 Place Djebraïl Bahadourian
+titre L02C03 Rue Vaudrey
+titre L03C00 Rue Marignan
+titre L03C01 Place Djebraïl Bahadourian
+titre L03C02 Place Djebraïl Bahadourian
+titre L03C03 Avenue Maréchal de Saxe
+titre L04C00 Rue Moncey
+titre L04C01 Rue Villeroy
+titre L04C02 Rue Villeroy
+titre L04C03 Rue Paul Bert
+titre L05C00 Rue Paul Bert
+titre L05C01 Rue Paul Bert
+titre L05C02 Rue Paul Bert
+titre L05C03 Avenue Maréchal de Saxe
+titre L06C00 Rue Auguste Lacroix
+titre L06C01 Rue Bonnefoi
+titre L06C02 Avenue Maréchal de Saxe
+titre L06C03 Avenue Maréchal de Saxe
+titre L07C00 Cours Gambetta
+titre L07C01 Rue Auguste Lacroix
+titre L07C02 Rue de l'Humilité
+titre L07C03 Rue Commandant Fuzier
+depart L00C03 70.5 15.5
+# >>> bloc ecrit par le script de preparation du contenu (non livre)
+section epicerie interieur
+titre epicerie L'épicerie d'Hélène
+# <<< fin du bloc du script de preparation

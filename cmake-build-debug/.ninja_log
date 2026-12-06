@@ -1,0 +1,66 @@
+# ninja log v6
+1	32	8177611731266431	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/cmake.verify_globs	c0085902ff37d734
+42	328	8177611731672370	CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+42	328	8177611731672370	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+34	6892	8177611731586589	CMakeFiles/bts_dll	797b22fd6309f84
+34	6892	8177611731586589	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_dll	797b22fd6309f84
+6987	7722	8177611801120448	CMakeFiles/backtoschool.dir/src/jeu_exploration.c.obj	e1bf051923b033d4
+6927	7751	8177611800528205	CMakeFiles/backtoschool.dir/src/carte_chemin.c.obj	adc2bed9f7507c57
+6945	7763	8177611800700389	CMakeFiles/backtoschool.dir/src/duel.c.obj	4e0b60a8fa09b66d
+6916	7773	8177611800420210	CMakeFiles/backtoschool.dir/src/camera.c.obj	4aa551b2b89e4fac
+6932	7782	8177611800568131	CMakeFiles/backtoschool.dir/src/carte_fichiers.c.obj	53951834817776da
+6936	7794	8177611800618330	CMakeFiles/backtoschool.dir/src/collisions.c.obj	4713a989fcf76848
+6950	7805	8177611800750357	CMakeFiles/backtoschool.dir/src/entrees.c.obj	3e54cf81fc72bb2d
+6940	7819	8177611800660521	CMakeFiles/backtoschool.dir/src/dialogue.c.obj	9da0407587775d59
+6922	7829	8177611800478187	CMakeFiles/backtoschool.dir/src/carte.c.obj	b5efc7b8d9a65386
+6897	7831	8177611800219889	CMakeFiles/backtoschool.dir/src/affichage_ecrans.c.obj	2f774b6bece310bd
+6892	7832	8177611800177410	CMakeFiles/backtoschool.dir/src/affichage.c.obj	7ad51292be5ac06e
+6982	7834	8177611801070316	CMakeFiles/backtoschool.dir/src/jeu_etats.c.obj	d60e2028ab0fe0ec
+6959	7856	8177611800840268	CMakeFiles/backtoschool.dir/src/interactions.c.obj	cb7501427e988779
+6977	7860	8177611801020247	CMakeFiles/backtoschool.dir/src/jeu.c.obj	47081220c4172f77
+6972	7869	8177611800970278	CMakeFiles/backtoschool.dir/src/inventaire.c.obj	17c7279a332394f8
+6902	7878	8177611800270044	CMakeFiles/backtoschool.dir/src/affichage_hud.c.obj	cf0e011d6cb3b9e4
+7000	7887	8177611801250955	CMakeFiles/backtoschool.dir/src/menus.c.obj	a874c722f4131988
+6908	7902	8177611800330212	CMakeFiles/backtoschool.dir/src/affichage_monde.c.obj	ed61dc813ecc55ac
+6991	7917	8177611801160770	CMakeFiles/backtoschool.dir/src/joueur.c.obj	e737ef665c0e9f47
+6996	7919	8177611801211047	CMakeFiles/backtoschool.dir/src/main.c.obj	cb3fea43088dc1ce
+7725	7920	8177611808503806	CMakeFiles/backtoschool.dir/src/objets.c.obj	9eeace719cd40c5b
+7773	7926	8177611808982396	CMakeFiles/backtoschool.dir/src/quete.c.obj	965b734a65c196df
+7820	7965	8177611809446574	CMakeFiles/backtoschool.dir/src/utilitaires.c.obj	9388da1a5599d335
+7806	7982	8177611809310271	CMakeFiles/backtoschool.dir/src/transports.c.obj	ce28a9bf72f1bdf7
+7795	7984	8177611809200083	CMakeFiles/backtoschool.dir/src/temps.c.obj	a8a41e9797857359
+7751	8023	8177611808771739	CMakeFiles/backtoschool.dir/src/pnj.c.obj	7eff5b5d2f10ed1b
+7763	8027	8177611808886081	CMakeFiles/backtoschool.dir/src/pnj_fichiers.c.obj	5bb46ed5a083a2a4
+7782	8039	8177611809074494	CMakeFiles/backtoschool.dir/src/son.c.obj	d199585c77520985
+8039	8192	8177611811644248	backtoschool.exe	d6a3aa2b5c691ccb
+58	121	8182618420486401	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/cmake.verify_globs	c0085902ff37d734
+133	250	8182618421241268	CMakeFiles/bts_dll	797b22fd6309f84
+133	250	8182618421241268	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_dll	797b22fd6309f84
+150	390	8182618421414433	CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+150	390	8182618421414433	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+71	126	8182633967405019	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/cmake.verify_globs	c0085902ff37d734
+138	230	8182633968067464	CMakeFiles/bts_dll	797b22fd6309f84
+138	230	8182633968067464	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_dll	797b22fd6309f84
+149	456	8182633968187431	CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+149	456	8182633968187431	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+2	47	8182636770879482	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/cmake.verify_globs	c0085902ff37d734
+50	172	8182636771360960	CMakeFiles/bts_dll	797b22fd6309f84
+50	172	8182636771360960	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_dll	797b22fd6309f84
+57	194	8182636771429303	CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+57	194	8182636771429303	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+194	538	8182636772799431	CMakeFiles/backtoschool.dir/src/joueur.c.obj	e737ef665c0e9f47
+539	1052	8182636776249480	backtoschool.exe	d6a3aa2b5c691ccb
+2	45	8182636942410394	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/cmake.verify_globs	c0085902ff37d734
+56	105	8182636942951567	CMakeFiles/bts_dll	797b22fd6309f84
+56	105	8182636942951567	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_dll	797b22fd6309f84
+65	158	8182636943041575	CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+65	158	8182636943041575	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+158	313	8182636943972015	CMakeFiles/backtoschool.dir/src/joueur.c.obj	e737ef665c0e9f47
+314	459	8182636945524133	backtoschool.exe	d6a3aa2b5c691ccb
+14	57	8182637566776984	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/cmake.verify_globs	c0085902ff37d734
+62	111	8182637567254757	CMakeFiles/bts_dll	797b22fd6309f84
+62	111	8182637567254757	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_dll	797b22fd6309f84
+71	166	8182637567344683	CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+71	166	8182637567344683	C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug/CMakeFiles/bts_donnees	b5bedb5ffbb2bf65
+166	588	8182637568290557	CMakeFiles/backtoschool.dir/src/joueur.c.obj	e737ef665c0e9f47
+588	748	8182637572518462	backtoschool.exe	d6a3aa2b5c691ccb

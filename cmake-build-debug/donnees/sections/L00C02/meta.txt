@@ -1,0 +1,13 @@
+# Section L00C02 : Rue Chaponnay. Donnees (c) les contributeurs d'OpenStreetMap (ODbL).
+# >>> bloc ecrit par le script de preparation du contenu (non livre)
+# angle rue Chaponnay / avenue, cote place
+fouille 75 9 pieces 3
+# angle rue Chaponnay / avenue, trottoir ouest
+fouille 74 27 pieces 1
+# place, le long de l'avenue
+fouille 65 50 objet BABIOLE 1
+# place, au nord de la pelouse
+fouille 56 50 objet BABIOLE 1
+# porte de la sous-section epicerie
+porte 63 5 epicerie 6.5 7.5
+# <<< fin du bloc du script de preparation

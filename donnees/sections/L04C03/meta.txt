@@ -1,0 +1,5 @@
+# Section L04C03 : Rue Paul Bert. Donnees (c) les contributeurs d'OpenStreetMap (ODbL).
+# >>> bloc ecrit par le script de preparation du contenu (non livre)
+# avenue de Saxe, trottoir est, plus bas
+fouille 20 13 pieces 1
+# <<< fin du bloc du script de preparation

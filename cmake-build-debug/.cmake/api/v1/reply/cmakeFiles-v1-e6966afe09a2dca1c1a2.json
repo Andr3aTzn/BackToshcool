@@ -1,0 +1,174 @@
+{
+	"globsDependent" : 
+	[
+		{
+			"expression" : "C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/*.c",
+			"listDirectories" : true,
+			"paths" : 
+			[
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/affichage.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/affichage_ecrans.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/affichage_hud.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/affichage_monde.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/camera.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/carte.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/carte_chemin.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/carte_fichiers.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/collisions.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/dialogue.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/duel.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/entrees.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/interactions.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/inventaire.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/jeu.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/jeu_etats.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/jeu_exploration.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/joueur.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/main.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/menus.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/objets.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/pnj.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/pnj_fichiers.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/quete.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/son.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/temps.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/transports.c",
+				"C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/src/utilitaires.c"
+			]
+		}
+	],
+	"inputs" : 
+	[
+		{
+			"path" : "CMakeLists.txt"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/CMakeFiles/3.30.5/CMakeSystem.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CMakeSystemSpecificInitialize.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Platform/Windows-Initialize.cmake"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/CMakeFiles/3.30.5/CMakeCCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CMakeSystemSpecificInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CMakeGenericSystem.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CMakeInitializeConfigs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Platform/Windows.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Platform/WindowsPaths.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CMakeCInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CMakeLanguageInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Compiler/GNU-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Compiler/GNU.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Platform/Windows-GNU-C.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Platform/Windows-GNU.cmake"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "cmake-build-debug/CMakeFiles/3.30.5/CMakeRCCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CMakeRCInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Platform/Windows-windres.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Platform/Windows-GNU-C-ABI.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CMakeCommonLanguageInclude.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CheckCSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Users/andre/CLion 2024.3.1.1/bin/cmake/win/x64/share/cmake-3.30/Modules/CMakePushCheckState.cmake"
+		}
+	],
+	"kind" : "cmakeFiles",
+	"paths" : 
+	{
+		"build" : "C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug",
+		"source" : "C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool"
+	},
+	"version" : 
+	{
+		"major" : 1,
+		"minor" : 1
+	}
+}

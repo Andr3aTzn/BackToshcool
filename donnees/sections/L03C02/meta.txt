@@ -1,0 +1,5 @@
+# Section L03C02 : Place Djebraïl Bahadourian. Donnees (c) les contributeurs d'OpenStreetMap (ODbL).
+# >>> bloc ecrit par le script de preparation du contenu (non livre)
+# place Djebrail-Bahadourian, banc
+fouille 4 21 pieces 1
+# <<< fin du bloc du script de preparation

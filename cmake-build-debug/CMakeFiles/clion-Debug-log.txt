@@ -1,0 +1,9 @@
+"C:\Users\andre\CLion 2024.3.1.1\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_MAKE_PROGRAM=C:/Users/andre/CLion 2024.3.1.1/bin/ninja/win/x64/ninja.exe" -DALLEGRO_DIR=C:/Users/andre\Downloads\allegro-x86_64-w64-mingw32-gcc-15.2.0-posix-seh-static-5.2.11.3\allegro -G Ninja -S "C:\Users\andre\Downloads\BackToSchool (1)\BackToSchool" -B "C:\Users\andre\Downloads\BackToSchool (1)\BackToSchool\cmake-build-debug"
+-- Allegro 5.2.11 trouve par ALLEGRO_DIR (C:/Users/andre/Downloads/allegro-x86_64-w64-mingw32-gcc-15.2.0-posix-seh-static-5.2.11.3/allegro)
+--   en-tetes      : C:/Users/andre/Downloads/allegro-x86_64-w64-mingw32-gcc-15.2.0-posix-seh-static-5.2.11.3/allegro/include
+--   bibliotheques : liballegro_acodec.dll.a, liballegro_audio.dll.a, liballegro_image.dll.a, liballegro_primitives.dll.a, liballegro_font.dll.a, liballegro.dll.a (dans C:/Users/andre/Downloads/allegro-x86_64-w64-mingw32-gcc-15.2.0-posix-seh-static-5.2.11.3/allegro/lib)
+--   forme         : une bibliotheque par module (allegro, allegro_font...)
+--   DLL           : 6 copiee(s) a cote des executables (depuis C:/Users/andre/Downloads/allegro-x86_64-w64-mingw32-gcc-15.2.0-posix-seh-static-5.2.11.3/allegro/bin)
+-- Configuring done (0.9s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug

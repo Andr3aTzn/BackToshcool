@@ -1,0 +1,484 @@
+TRANSCRIPTION DU DOCUMENT DE CONCEPTION « BackToSchool » (version 2, datee du 15/10/2026)
+ECE - ING3 Apprenti - Equipe : Antoine SAUTIER, Thomas DE SEZE, Andrea TOUZAIN, Constantin BERARD
+Source : document-conception-backtoschool-v2.pdf (a la racine du projet). Cette transcription reprend le
+texte des regles (page de garde, glossaire, section 3, annexes). La section 4 (gestion de projet) n'est pas
+reprise : elle ne contient aucune regle de jeu. En cas de doute, le PDF fait foi.
+
+======================================================================================================
+PAGE DE GARDE
+======================================================================================================
+AVANT-PROPOS - Dans le cadre du projet de programmation en langage C de l'annee ING3, notre equipe a
+developpe BackToSchool, un jeu video en 2D vue du dessus realise avec la bibliotheque graphique Allegro.
+
+Contexte et problematique - Le joueur incarne un etudiant qui doit rejoindre son ecole a Lyon avant le
+debut des cours. La problematique est de concevoir un jeu fluide et jouable a la manette, ou le joueur doit
+optimiser son trajet dans une ville realiste, sous contrainte de temps, en respectant des regles de
+circulation et en gerant ses ressources.
+
+Objectifs fonctionnels
+- Deplacer le personnage dans une carte de Lyon avec une camera qui le suit.
+- Imposer un temps limite pour atteindre l'ecole (victoire / defaite).
+- Gerer un inventaire (argent, carte etudiante).
+- N'autoriser la traversee des routes qu'aux passages pietons.
+- Jouer a l'aide d'une manette.
+
+Objectifs techniques
+- Developper en C avec Allegro (affichage, gestion des entrees manette, timer).
+- Structurer le code en modules independants (carte, joueur, collisions, transports, inventaire, temps,
+  menus).
+- Gerer la carte par tuiles et les collisions pour definir les zones accessibles.
+- Assurer un affichage stable a frequence fixe.
+
+======================================================================================================
+1 GLOSSAIRE
+======================================================================================================
+1.1 Termes
+- Sprite : Image (ou serie d'images) representant un element anime a l'ecran : personnage, tram, Velo'v.
+- Boucle de jeu : Boucle principale qui, a chaque image, lit les entrees, met a jour l'etat du jeu et
+  redessine l'ecran.
+- Timer : Minuteur Allegro qui cadence la boucle de jeu a frequence fixe et sert a decompter le temps
+  imparti.
+
+1.2 Acronymes
+- 2D (Deux dimensions) : Le jeu est affiche en vue de dessus sur un plan, sans profondeur.
+- FPS (Frames Per Second) : Nombre d'images affichees par seconde (ex. 60 FPS).
+- TCL (Transports en Commun Lyonnais) : Reseau de transports de Lyon (tram, metro) modelise dans le jeu.
+
+======================================================================================================
+3 EXPLICATION DES REGLES
+======================================================================================================
+
+3.1 Introduction et objectif principal
+--------------------------------------
+
+3.1.1 Presentation generale
+BackToSchool est un jeu d'aventure en 2D, en vue du dessus, developpe en langage C avec la bibliotheque
+Allegro 5. L'action se deroule dans une version simplifiee de la ville de Lyon : le joueur y traverse des
+quartiers, des rues, des parcs et des quais, et croise des personnages non-joueurs (PNJ). Le jeu se joue
+indifferemment au clavier ou a la manette (voir 3.6).
+
+3.1.2 Scenario
+Le joueur incarne un(e) etudiant(e) de l'ECE. Le matin d'un jour important, il (elle) se reveille en
+retard, a egare sa carte etudiante et n'a pas un centime en poche. Il faut rejoindre l'ecole avant le debut
+des cours, mais la porte ne s'ouvrira pas sans la carte et la ville est trop grande pour etre traversee a
+pied dans le temps imparti.
+
+3.1.3 Objectif ultime
+Atteindre l'entree de l'ECE avec la carte etudiante dans l'inventaire, avant que le compte a rebours
+n'atteigne zero.
+
+3.1.4 Conditions de victoire et de defaite
+| Situation                                                       | Resultat                              |
+| Le joueur entre dans la zone d'entree de l'ECE, carte etudiante | Victoire                              |
+| en inventaire, temps restant > 0                                |                                       |
+| Le joueur atteint l'entree de l'ECE sans la carte               | Pas de fin de partie : un message     |
+|                                                                 | « Accès refusé, il vous faut votre    |
+|                                                                 | carte » s'affiche et le temps continue|
+|                                                                 | de s'ecouler                          |
+| Le temps atteint 0 avant l'entree dans l'ECE                    | Defaite                               |
+Il n'y a pas de systeme de vies : la seule ressource qui determine l'issue de la partie est le temps.
+
+3.1.5 La contrainte temporelle
+- Duree totale proposee : 8 minutes (480 s), affichee au format MM:SS en haut de l'ecran.
+- Le decompte demarre a la fin de l'ecran de presentation du niveau et ne s'arrete que dans le menu pause.
+- Le compte a rebours continue pendant les dialogues, l'inventaire et les duels, ce qui fait de chaque
+  action un choix.
+- Alerte visuelle : sous 60 s, l'horloge passe en rouge et clignote ; sous 10 s, un signal sonore retentit
+  chaque seconde.
+- Certaines actions ajoutent ou retirent du temps (malus de duel, detour impose). Ces variations sont
+  affichees a cote de l'horloge (« −15 s »).
+
+3.1.6 Deroulement type
+1. Le joueur apparait dans son quartier de depart, temps a 8:00.
+2. Il explore pour gagner de l'argent et trouver des indices sur sa carte.
+3. Il recupere sa carte etudiante.
+4. Il loue un Velo'v pour gagner du temps.
+5. Il rejoint l'ECE en respectant les regles de circulation (passages pietons).
+6. Il entre dans l'ecole : ecran de victoire avec le temps restant.
+
+3.2 Conditions prealables pour terminer le niveau
+-------------------------------------------------
+Le joueur ne peut pas se rendre directement a l'ecole : il doit reunir deux elements (la carte etudiante et
+assez d'argent pour le velo), puis respecter une contrainte de trajet. Tous les objectifs sont suivis dans
+un petit journal de quete accessible depuis l'inventaire.
+
+3.2.1 Objectif 1 : retrouver la carte etudiante
+Situation de depart. La carte est placee dans une position fixe de la carte du jeu, decidee a la conception
+(pas de hasard, pour garantir que le niveau soit toujours faisable). Elle se trouve dans l'une de ces trois
+situations :
+| Cas                  | Description                                   | Comment l'obtenir                    |
+| Cachee dans le decor | Dans un element fouillable (poubelle, banc,   | Interagir avec l'element             |
+|                      | buisson) d'une section precise                |                                      |
+| Confiee a un PNJ     | Un personnage l'a ramassee                    | Lui parler, puis reussir une         |
+|                      |                                               | condition (payer, ou gagner un duel) |
+| Dans un batiment     | Dans une sous-section (commerce, logement)    | Entrer, puis trouver l'objet         |
+
+Systeme d'indices. Pour guider le joueur sans lui donner la reponse, des PNJ donnent des indices progressifs
+(« Je crois avoir vu quelqu'un chercher quelque chose vers les quais »). Chaque indice est obtenu contre de
+l'argent, une petite mission ou une victoire en duel. Le dernier indice permet de situer precisement la
+carte.
+
+Regle d'acces a l'ecole. A l'entree de l'ECE, le jeu teste si l'objet « carte etudiante » est present dans
+l'inventaire. Si ce n'est pas le cas, l'acces est refuse (voir 3.1.4).
+
+Regles de protection. La carte etudiante :
+- ne peut pas etre vendue, jetee ni echangee ;
+- ne peut pas etre misee ni perdue lors d'un duel (voir 3.5.5) ;
+- occupe un emplacement verrouille de l'inventaire.
+Ces protections garantissent qu'une erreur du joueur ne rend jamais la partie impossible a terminer.
+
+3.2.2 Objectif 2 : reunir l'argent et utiliser un velo
+Pourquoi un velo ? A pied, la traversee complete de Lyon prend environ 7 minutes de jeu, soit presque tout
+le temps imparti. Le velo (inspire du systeme Velo'v lyonnais) divise ce trajet par deux.
+
+Valeurs proposees :
+| Mode   | Vitesse          | Contraintes                                                             |
+| A pied | 3 tuiles/seconde | Peut entrer dans les batiments et les parcs                             |
+| A velo | 6 tuiles/seconde | Interdit en interieur ; la sortie du velo se fait a une station ou en   |
+|        |                  | appuyant sur la touche d'interaction                                    |
+
+Fonctionnement de la location :
+1. Reperer une station Velo'v (element de decor identifiable).
+2. S'en approcher et interagir. Une fenetre affiche le prix de la location (ex. 15 pieces).
+3. Si le joueur a assez d'argent, il paie et un velo apparait sous lui ; sinon, un message indique l'argent
+   manquant.
+4. Le velo reste utilisable jusqu'a la fin de la partie (pas de facturation a la duree, pour eviter une
+   gestion de timer supplementaire).
+
+Sources d'argent :
+| Source                                              | Gain propose              | Cout en temps |
+| Fouiller une poubelle ou un banc                    | 1 a 3 pieces (une fois    | ~2 s          |
+|                                                     | par element)              |               |
+| Petite mission pour un PNJ (livrer un colis,        | 5 a 8 pieces              | 20 a 40 s     |
+| retrouver un objet)                                 |                           |               |
+| Duel victorieux                                     | 3 a 10 pieces             | ~20 s         |
+| Revente d'un objet trouve                           | Prix de l'objet           | ~3 s          |
+La somme totale disponible dans le niveau depasse largement le prix du velo : le joueur a le choix de sa
+strategie, mais il doit arbitrer entre gagner de l'argent et perdre du temps.
+
+3.2.3 Regles de circulation
+La traversee des routes n'est autorisee qu'aux passages pietons (detaille en 3.3.5). Ce choix oblige le
+joueur a planifier son trajet plutot qu'a foncer en ligne droite.
+[Note de transcription : la section 3.3.5 n'existe pas dans le document.]
+
+3.2.4 Ordre des objectifs
+Aucun ordre n'est impose entre la carte et le velo : le joueur peut chercher sa carte d'abord, ou gagner de
+l'argent d'abord. Le seul ordre obligatoire est que les deux soient reunis avant l'entree de l'ECE. Le velo,
+lui, est facultatif a la rigueur, mais un joueur qui refuse d'en louer n'aura pas le temps de finir.
+
+3.3 Exploration et structure de la carte
+----------------------------------------
+Monde ouvert en sections : la ville de Lyon est decoupee en plusieurs sections geographiques (quartiers,
+rues, parcs, quais du Rhone et de la Saone, etc.), chacune etant modelisee par des fichiers texte (gerant
+d'une part les sols et d'autre part les decors en perspective comme les batiments, arbres et obstacles).
+
+Navigation fluide : lorsque le joueur atteint le bord d'une section, il est automatiquement transfere vers
+la section adjacente. Certains batiments (logements, commerces) constituent des sous-sections accessibles
+via leurs portes.
+
+3.4 Interactions et economie
+----------------------------
+
+3.4.1 Interactions avec l'environnement
+Une touche d'interaction unique (E au clavier, bouton A a la manette) sert pour toutes les actions :
+fouiller, ouvrir une porte, louer un velo, parler a un PNJ, ramasser un objet.
+
+Principe. Quand le joueur est a moins de 1 tuile d'un element interactif et le regarde (direction de son
+sprite), une bulle d'invite apparait au-dessus de l'element (« E : Fouiller »). Si plusieurs elements sont a
+portee, le plus proche dans la direction du regard est choisi.
+
+| Element         | Action   | Resultat                                                   | Duree       |
+| Poubelle / banc | Fouiller | Objet ou pieces (une seule fois, l'element est ensuite     | 2 s         |
+|                 |          | marque « vide »)                                           |             |
+| Objet au sol    | Ramasser | Ajoute a l'inventaire, disparait de la carte               | instantane  |
+| Station Velo'v  | Louer    | Voir 3.2.2                                                 | instantane  |
+| Porte           | Entrer   | Changement de section                                      | fondu 0,3 s |
+| PNJ             | Parler   | Ouvre le dialogue (3.4.3)                                  | variable    |
+
+Fouille. Un contenu aleatoire serait source d'injustice pour un jeu chronometre : le contenu de chaque
+element fouillable est donc defini dans le fichier de metadonnees de la section (par exemple : poubelle
+n° 3 = 2 pieces). Le joueur peut ainsi apprendre la carte et optimiser ses parties suivantes.
+
+3.4.2 Systeme d'inventaire
+a. Barre d'acces rapide. Une barre de 5 emplacements est affichee en bas de l'ecran. Elle contient les
+objets utilisables (ticket, objet de mission, etc.). L'emplacement actif est entoure. Il se change avec les
+touches 1 a 5 ou la molette (clavier / souris), ou avec les gachettes LB / RB (manette). L'objet actif
+s'utilise avec la touche d'interaction quand il est pertinent.
+
+b. Inventaire complet. Ouvert avec TAB (clavier) ou le bouton Y (manette). Il met le jeu en pause visuelle
+mais pas le compte a rebours : consulter son sac est donc un choix qui coute du temps. Cette regle est
+volontaire.
+
+Contenu de l'inventaire complet :
+| Zone             | Contenu                                                                  |
+| Emplacements     | Grille de 12 cases (4 x 3) pour les objets                               |
+| Argent           | Compteur de pieces, affiche en permanence a l'ecran                      |
+| Carte etudiante  | Emplacement dedie et verrouille (grise tant qu'elle n'est pas trouvee)   |
+| Journal de quete | Objectifs en cours, indices obtenus                                      |
+
+Regles.
+- Les objets s'empilent jusqu'a une limite (ex. 9) quand ils sont de meme type.
+- Inventaire plein : l'objet n'est pas ramasse et un message l'indique.
+- Un objet peut etre jete (pour liberer une case) mais pas la carte etudiante.
+- Un objet de mission est marque comme tel : il ne peut pas etre vendu.
+Les structures de donnees de l'inventaire sont donnees en annexe 5.1.
+
+3.4.3 Echanges avec les PNJ
+Types de PNJ.
+| Type               | Role                                         | Interactions                        |
+| Passant            | Donne une information generale               | Dialogue seul                       |
+| Commercant         | Vend des objets                              | Menu d'achat                        |
+| Informateur        | Donne un indice sur la carte                 | Payant, ou apres mission ou duel    |
+| Donneur de mission | Propose une petite tache contre de l'argent  | Dialogue puis suivi dans le journal |
+| Duelliste / rival  | Defie le joueur                              | Voir 3.5                            |
+
+Dialogue. Un dialogue s'affiche dans une boite de texte en bas de l'ecran, avec le nom du PNJ. La touche
+d'interaction fait avancer le texte ; les choix (Acheter, Demander un indice, Defier, Partir) se
+selectionnent avec les fleches ou la croix directionnelle. Le temps continue de s'ecouler pendant un
+dialogue : les PNJ bavards sont donc un piege pour le joueur presse. Un PNJ ne parle jamais plus de 3
+phrases d'affilee sans proposer un choix.
+
+Achats. Chaque commercant a un stock defini dans les metadonnees de sa section, avec prix fixes. Le joueur
+ne peut pas acheter s'il n'a pas assez d'argent ou si son inventaire est plein.
+
+Exemples de prix (proposition) :
+| Objet               | Prix     | Effet                                                    |
+| Indice sur la carte | 4 pieces | Revele la section ou se trouve la carte                  |
+| Raccourci (plan)    | 6 pieces | Affiche sur la mini-carte la route la plus courte        |
+| Boisson energisante | 3 pieces | +10 % de vitesse pendant 30 s                            |
+
+3.4.4 Equilibrage de l'economie
+L'objectif est que toutes les parties soient gagnables, mais pas sans effort :
+- l'argent total accessible dans le niveau est environ 2,5 fois le prix du velo, ce qui laisse de la marge
+  pour les achats annexes ;
+- un joueur qui connait la carte doit pouvoir finir avec 1 a 2 minutes de marge ;
+- les variations de temps (duels perdus, detours) restent assez petites pour qu'une seule erreur ne soit
+  pas fatale.
+Ces valeurs seront reglees lors de la phase de tests (voir le planning, « Tests et corrections »).
+
+3.5 Systeme de combat : le duel « Pierre-Feuille-Ciseaux »
+----------------------------------------------------------
+
+3.5.1 Objectif et role dans le jeu
+Le duel est le seul systeme de conflit du jeu. Il remplace tout combat violent par un affrontement rapide
+(10 a 30 secondes) et strategique. Il a trois fonctions :
+- Source de ressources : gagner de l'argent (necessaire pour louer un Velo'v) ou des objets.
+- Moyen d'obtenir des informations : certains PNJ ne livrent un indice sur la carte etudiante qu'apres un
+  duel.
+- Risque calcule : perdre un duel coute de l'argent et du temps, alors que le compte a rebours continue. Le
+  joueur doit donc decider s'il peut se permettre de defier un PNJ.
+
+3.5.2 Declenchement
+Un duel demarre dans deux cas :
+| Type            | Condition                                                             | Qui decide |
+| Defi volontaire | Le joueur est a moins de 1,5 tuile d'un PNJ « duelliste », appuie sur | Le joueur  |
+|                 | la touche d'interaction et choisit « Defier » dans le dialogue.       |            |
+| Defi impose     | Un PNJ « rival » detecte le joueur dans son rayon de vision (4        | Le PNJ     |
+|                 | tuiles) et lui bloque le passage.                                     |            |
+Un PNJ deja vaincu devient « neutre » pendant 60 secondes de jeu (delai de recuperation), pour empecher
+d'enchainer les duels afin de farmer de l'argent. Un rival peut etre evite en le contournant avant d'entrer
+dans son rayon de vision.
+
+3.5.3 Deroulement d'un duel
+Le duel se joue en meilleur des 3 manches : le premier a 2 victoires l'emporte. Une manche nulle est rejouee
+et ne compte pas.
+
+Etapes d'une manche :
+1. Mise : avant la premiere manche, l'enjeu est affiche (ex. « 5 pieces contre 5 pieces »). Le joueur peut
+   accepter ou fuir (voir 3.5.7).
+2. Choix : le joueur dispose de 5 secondes pour choisir Pierre, Feuille ou Ciseaux. Une jauge se vide a
+   l'ecran. Sans choix a la fin du temps, un coup est tire au hasard a sa place.
+3. Choix du PNJ : il est tire au moment ou la manche commence, mais n'est revele qu'apres la validation du
+   joueur. Le PNJ ne « triche » donc jamais en lisant le choix du joueur.
+4. Revelation : animation de 1 seconde ou les deux mains apparaissent.
+5. Resolution : la manche est attribuee selon la regle ci-dessous, puis le score est mis a jour.
+6. Fin du duel : des qu'un camp atteint 2 victoires, le resultat est applique (3.5.5) et le jeu revient a
+   la carte.
+
+Regle de resolution :
+| Joueur \ PNJ | Pierre   | Feuille  | Ciseaux  |
+| Pierre       | Egalite  | Defaite  | Victoire |
+| Feuille      | Victoire | Egalite  | Defaite  |
+| Ciseaux      | Defaite  | Victoire | Egalite  |
+En codant Pierre = 0, Feuille = 1, Ciseaux = 2, la regle tient en une formule : (joueur - pnj + 3) % 3 vaut
+0 pour une egalite, 1 pour une defaite du joueur et 2 pour sa victoire. Cela evite un tableau de 9 if.
+[Note de transcription : le tableau et l'annexe 5.2 disent tous deux que (joueur - pnj + 3) % 3 == 1 est une
+defaite du joueur ; or Feuille (1) contre Pierre (0) donne 1 et le tableau dit « Victoire » pour cette
+case. Voir specification/points-en-attente.md, point P27.]
+
+3.5.4 Intelligence des PNJ
+Pour que le duel soit « strategique » et pas purement aleatoire, chaque PNJ a un profil de comportement :
+| Profil    | Comportement                                                            | Difficulte |
+| Aleatoire | Tirage uniforme (1/3 chacun).                                           | Facile     |
+| Biaise    | A un coup favori joue 50 % du temps (les deux autres 25 % chacun). Le   | Moyen      |
+|           | joueur peut le reperer.                                                 |            |
+| Reactif   | Joue le coup qui bat le dernier coup du joueur 60 % du temps, au hasard | Difficile  |
+|           | sinon.                                                                  |            |
+Le profil est stocke dans la structure du PNJ et charge avec la carte. Un dialogue avant le duel peut donner
+un indice (« Je ne lache jamais ma pierre ! »), ce qui recompense le joueur attentif.
+
+3.5.5 Enjeux, gains et malus
+L'enjeu est fixe par le type de PNJ avant le duel :
+| Enjeu          | En cas de victoire du joueur             | En cas de defaite                          |
+| Argent         | + mise du PNJ (ex. 3 a 10 pieces)        | − mise du joueur (jamais en dessous de 0)  |
+| Objet          | Recoit l'objet (ticket, indice, etc.)    | Perd un objet non essentiel, ou rien si    |
+|                |                                          | l'inventaire est vide                      |
+| Passage        | Le PNJ libere la zone                    | Detour impose, ce qui coute du temps       |
+| Malus de temps | –                                        | −15 secondes sur le compte a rebours       |
+
+Regles de protection :
+- La carte etudiante ne peut jamais etre misee ni perdue lors d'un duel, sinon une defaite rendrait la
+  partie impossible a terminer, ce qui n'est pas du gameplay.
+- Un duel avec mise d'argent n'est propose que si le joueur possede au moins la mise.
+
+3.5.6 Interaction avec le temps
+Pendant le duel, le compte a rebours principal continue de s'ecouler : c'est ce qui rend chaque duel
+risque. Une duree moyenne de 20 secondes pour un duel complet est donc le vrai cout d'un combat. Si le temps
+atteint 0 en plein duel, la defaite est prononcee a la fin de la manche en cours.
+
+3.5.7 Fuite et cas particuliers
+- Fuite : possible avant la premiere manche uniquement (touche Retour / bouton B). Le joueur perd 5
+  secondes de temps et le PNJ rival reste hostile.
+- Egalites repetees : apres 3 egalites consecutives dans une meme manche, le PNJ tire au sort un coup
+  « impose » pour eviter un duel qui s'eternise.
+- Pause : le menu pause est accessible pendant le duel, qui est fige (timer principal inclus).
+- Plusieurs PNJ proches : un seul duel a la fois. Les autres PNJ sont ignores tant que le duel n'est pas
+  termine.
+
+3.5.8 Controles du duel (clavier et manette)
+| Action                                        | Clavier                  | Manette                            |
+| Naviguer entre les 3 choix                    | Q / D ou fleches <- ->   | Croix directionnelle ou stick      |
+|                                               |                          | gauche                             |
+| Choisir Pierre / Feuille / Ciseaux directement| 1 / 2 / 3                | X / A / Y (selon la manette)       |
+| Valider le choix                              | E ou Entree              | Bouton A                           |
+| Fuir                                          | Echap ou Retour arriere  | Bouton B                           |
+Les deux modes de controle sont geres par la meme fonction d'entree, qui traduit les evenements Allegro
+(ALLEGRO_EVENT_KEY_DOWN et ALLEGRO_EVENT_JOYSTICK_BUTTON_DOWN) en actions abstraites (ACTION_GAUCHE,
+ACTION_VALIDER, ACTION_FUIR). Le code du duel ne depend alors jamais du peripherique.
+
+3.5.9 Modelisation : machine a etats
+Le duel est implemente comme une machine a etats appelee a chaque tour de boucle de jeu (figure 2).
+Figure 2 - Machine a etats du duel :
+    debut -> MISE
+    MISE --accepter--> CHOIX
+    MISE --fuir--> FIN
+    CHOIX --choix / temps ecoule--> REVELATION
+    REVELATION --1 s--> RESOLUTION
+    RESOLUTION --manche suivante--> CHOIX
+    RESOLUTION --2 victoires--> FIN
+Les structures de donnees du duel et les fonctions de resolution et de choix du coup du PNJ sont donnees en
+annexe 5.2. Le choix « reactif » repose sur le fait que (c + 1) % 3 est le coup qui bat c : Feuille (1) bat
+Pierre (0), Ciseaux (2) bat Feuille (1), Pierre (0) bat Ciseaux (2).
+
+3.5.10 Affichage
+L'interface de duel s'affiche par-dessus la carte (assombrie) : portraits du joueur et du PNJ en haut, trois
+icones de choix au centre avec surbrillance sur la selection, score en pastilles, jauge de temps de choix en
+bas, enjeu en haut au centre. Pour la revelation, les deux mains apparaissent simultanement (sprites a 3
+frames), puis le texte « Gagné ! », « Perdu ! » ou « Égalité ! » est affiche.
+
+3.6 Controles du jeu
+--------------------
+
+3.6.1 Principe
+Le jeu se joue au choix au clavier (avec souris pour la selection) ou a la manette, sans reglage prealable :
+le jeu detecte automatiquement le dernier peripherique utilise et adapte les icones d'aide a l'ecran (touche
+E ou bouton A, par exemple).
+
+3.6.2 Tableau des controles
+| Action                     | Clavier / souris          | Manette (type Xbox)               |
+| Deplacement a 360°         | Z, Q, S, D (ou fleches)   | Stick gauche                      |
+| Interagir / valider        | E                         | Bouton A                          |
+| Annuler / retour           | Echap ou Retour arriere   | Bouton B                          |
+| Ouvrir l'inventaire        | TAB                       | Bouton Y                          |
+| Selection rapide d'un objet| Touches 1 a 5 ou molette  | Gachettes LB / RB                 |
+| Mini-carte                 | M                         | Bouton Select (Back)              |
+| Pause / menu               | Echap                     | Bouton Start                      |
+| Navigation dans les menus  | Fleches ou souris         | Croix directionnelle ou stick     |
+|                            |                           | gauche                            |
+
+3.6.3 Deplacement
+- Clavier : les touches donnent huit directions. Pour que la diagonale ne soit pas plus rapide que l'axe
+  droit, le vecteur de deplacement est normalise (division par racine de 2 quand deux touches sont
+  pressees).
+- Manette : le stick est analogique, la vitesse est proportionnelle a l'inclinaison, avec une zone morte de
+  15 % pour eviter les derives d'un stick use.
+
+3.6.4 Architecture logicielle des entrees
+Pour que le reste du code ne depende pas du peripherique, les evenements Allegro (ALLEGRO_EVENT_KEY_DOWN,
+ALLEGRO_EVENT_JOYSTICK_AXIS, ALLEGRO_EVENT_JOYSTICK_BUTTON_DOWN) sont convertis en actions abstraites
+(enumeration Action, voir annexe 5.3).
+Un module entrees met a jour un tableau d'etats a chaque tour de boucle de jeu ; les autres modules (joueur,
+menus, duel) interrogent uniquement ce tableau. Ajouter un nouveau peripherique ne necessite alors de
+modifier qu'un seul fichier.
+
+3.6.5 Menus et pause
+Le menu pause (Echap / Start) fige tout, compte a rebours compris. Il propose : Reprendre, Controles,
+Options (volume), Quitter vers le menu principal. Une confirmation est demandee avant de quitter pour eviter
+une perte accidentelle de partie.
+
+3.6.6 Accessibilite
+- Les icones d'aide a l'ecran changent selon le peripherique detecte.
+- Le volume de la musique et des effets se regle separement dans les options.
+- Les textes ont une taille minimale lisible a 1280 x 720.
+
+======================================================================================================
+5 ANNEXES (code reproduit tel quel)
+======================================================================================================
+
+5.1 Structures de donnees de l'inventaire
+
+typedef struct {
+    TypeObjet type;      // PIECE_OBJET, TICKET, INDICE, CARTE...
+    int quantite;
+    int verrouille;      // 1 pour la carte etudiante
+} Case;
+
+typedef struct {
+    Case cases[12];
+    Case rapide[5];
+    int argent;
+    int aCarteEtudiante;
+} Inventaire;
+
+5.2 Structures et fonctions du duel
+
+typedef enum { PIERRE = 0, FEUILLE = 1, CISEAUX = 2 } Coup;
+
+typedef enum { D_MISE, D_CHOIX, D_REVELATION, D_RESOLUTION, D_FIN } EtatDuel;
+
+typedef struct {
+    EtatDuel  etat;
+    int       scoreJoueur, scorePnj;
+    Coup      coupJoueur, coupPnj, dernierCoupJoueur;
+    int       timerChoix;            // en frames, ex. 5 s * 60 FPS = 300
+    int       timerAnim;             // animation de revelation
+    int       egalitesConsecutives;
+    PnjProfil profil;                // ALEATOIRE, BIAISE, REACTIF
+    Enjeu     enjeu;                 // type + valeur
+} Duel;
+
+// Retourne 0 = egalite, 1 = victoire PNJ, 2 = victoire joueur
+int resoudre(Coup joueur, Coup pnj) {
+    return (joueur - pnj + 3) % 3;
+}
+
+Coup choisirCoupPnj(Duel *d) {
+    switch (d->profil) {
+    case BIAISE:
+        return (rand() % 100 < 50) ? d->coupFavori : rand() % 3;
+    case REACTIF:               // bat le dernier coup du joueur
+        if (rand() % 100 < 60)
+            return (d->dernierCoupJoueur + 1) % 3;
+        return rand() % 3;
+    default:
+        return rand() % 3;
+    }
+}
+
+5.3 Actions abstraites du module d'entrees
+
+typedef enum {
+    ACT_HAUT, ACT_BAS, ACT_GAUCHE, ACT_DROITE,
+    ACT_INTERAGIR, ACT_ANNULER, ACT_INVENTAIRE,
+    ACT_MINICARTE, ACT_PAUSE
+} Action;

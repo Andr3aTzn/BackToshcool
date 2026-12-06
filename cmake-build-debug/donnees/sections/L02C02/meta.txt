@@ -1,0 +1,5 @@
+# Section L02C02 : Place Djebraïl Bahadourian. Donnees (c) les contributeurs d'OpenStreetMap (ODbL).
+# >>> bloc ecrit par le script de preparation du contenu (non livre)
+# place Djebrail-Bahadourian, sur la pelouse, au sud de la station
+objet 62 4 OBJET_PERDU 1
+# <<< fin du bloc du script de preparation

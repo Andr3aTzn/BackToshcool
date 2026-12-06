@@ -1,0 +1,78 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "BackToSchool",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "backtoschool::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-backtoschool-Debug-fd8278a7eea3f84b77f3.json",
+					"name" : "backtoschool",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bts_dll::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bts_dll-Debug-034a22245bf972625bea.json",
+					"name" : "bts_dll",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bts_donnees::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bts_donnees-Debug-2aa2ea1d844222e3c474.json",
+					"name" : "bts_donnees",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool/cmake-build-debug",
+		"source" : "C:/Users/andre/Downloads/BackToSchool (1)/BackToSchool"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
